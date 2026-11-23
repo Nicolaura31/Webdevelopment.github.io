@@ -31,7 +31,9 @@ const menuHTML = `
         
         <a href="page13.html" class="nav-item"><span class="menu-icon">&#9874;</span>квадрат из клеток</a>
         
-        <a href="page14.html" class="nav-item"><span class="menu-icon">&#9874;</span>16.11</a>
+        <a href="page14.html" class="nav-item"><span class="menu-icon">&#9874;</span>списки и простые числа</a>
+        
+        <a href="page15.html" class="nav-item"><span class="menu-icon">&#9874;</span>светофор</a>
     </nav>
 </aside>
 `;

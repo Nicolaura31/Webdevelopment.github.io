@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Светофор</title>
+    <link rel="stylesheet" href="menu.css">
+    <script src="menu.js" defer></script>
+    <style>
+        #light {
+            width: 120px;
+            padding: 15px;
+            margin: 30px 0 20px 40px;
+            background: #222;
+            border-radius: 20px;
+        }
+
+        .circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #444;
+            margin: 10px auto;
+        }
+
+        button {
+            margin: 0 0 10px 40px;
+            padding: 8px 16px;
+            font-size: 16px;
+        }
+
+        p {
+            margin-left: 40px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Светофор</h2>
+
+    <div id="light">
+        <div class="circle" id="red"></div>
+        <div class="circle" id="yellow"></div>
+        <div class="circle" id="green"></div>
+    </div>
+
+    <button id="btnColor" onclick="nextColor()">Переключить цвет</button>
+    <br>
+    <button id="btnMode" onclick="changeMode()">Включить автоматический режим</button>
+
+    <p id="info">Режим: ручной</p>
+
+    <script>
+        const red = document.getElementById('red');
+        const yellow = document.getElementById('yellow');
+        const green = document.getElementById('green');
+
+        let state = 0;
+        let auto = false;
+        let timer;
+        let count = 0;
+
+        function show() {
+
+            red.style.background = '#444';
+            yellow.style.background = '#444';
+            green.style.background = '#444';
+
+            if (state == 0) {
+                red.style.background = 'red';
+            }
+            if (state == 1) {
+                red.style.background = 'red';
+                yellow.style.background = 'yellow';
+            }
+            if (state == 2) {
+                green.style.background = 'lime';
+            }
+            if (state == 3) {
+                yellow.style.background = 'yellow';
+            }
+        }
+
+        function nextColor() {
+            if (auto == true) {
+                return;
+            }
+            state = state + 1;
+            if (state == 4) {
+                state = 0;
+            }
+            show();
+        }
+
+        function changeMode() {
+            if (auto == false) {
+                auto = true;
+                document.getElementById('btnMode').textContent = 'Включить ручной режим';
+                document.getElementById('info').textContent = 'Режим: автоматический';
+                step0();
+            } else {
+                auto = false;
+                clearTimeout(timer);
+                show();
+                document.getElementById('btnMode').textContent = 'Включить автоматический режим';
+                document.getElementById('info').textContent = 'Режим: ручной';
+            }
+        }
+
+
+        function step0() {
+            state = 0;
+            show();
+            timer = setTimeout(step1, 5000);
+        }
+
+        function step1() {
+            state = 1;
+            show();
+            timer = setTimeout(step2, 2000);
+        }
+
+        function step2() {
+            state = 2;
+            show();
+            count = 0;
+            timer = setTimeout(blinkOff, 5000);
+        }
+
+        function blinkOff() {
+            green.style.background = '#444';
+            timer = setTimeout(blinkOn, 500);
+        }
+
+        function blinkOn() {
+            green.style.background = 'lime';
+            count = count + 1;
+            if (count < 3) {
+                timer = setTimeout(blinkOff, 500);
+            } else {
+                timer = setTimeout(step3, 500);
+            }
+        }
+
+        function step3() {
+            state = 3;
+            show();
+            timer = setTimeout(step0, 3000);
+        }
+
+        show();
+    </script>
+
+</body>
+</html>
