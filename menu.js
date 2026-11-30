@@ -27,15 +27,15 @@ const menuHTML = `
         
         <a href="page11.html" class="nav-item"><span class="menu-icon">&#9874;</span>карта и прямоугольник</a>
         
-        <a href="page12.html" class="nav-item"><span class="menu-icon">&#9874;</span>картинки и анимация</a>
+        <a href="page12.html" class="nav-item"><span class="menu-icon">&#9874;</span>картинки и анимация(02.11.26)</a>
         
-        <a href="page13.html" class="nav-item"><span class="menu-icon">&#9874;</span>квадрат из клеток</a>
+        <a href="page13.html" class="nav-item"><span class="menu-icon">&#9874;</span>квадрат из клеток(9.11.26)</a>
         
-        <a href="page14.html" class="nav-item"><span class="menu-icon">&#9874;</span>списки и простые числа</a>
+        <a href="page14.html" class="nav-item"><span class="menu-icon">&#9874;</span>списки и простые числа(16.11.26)</a>
         
-        <a href="page15.html" class="nav-item"><span class="menu-icon">&#9874;</span>светофор</a>
+        <a href="page15.html" class="nav-item"><span class="menu-icon">&#9874;</span>светофор(23.11.26)</a>
         
-        <a href="page16.html" class="nav-item"><span class="menu-icon">&#9874;</span>заказ</a>
+        <a href="page16.html" class="nav-item"><span class="menu-icon">&#9874;</span>заказ(30.11.26)</a>
     </nav>
 </aside>
 `;

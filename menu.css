@@ -18,6 +18,7 @@
 
 .sidebar-header {
     margin-bottom: 40px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -34,6 +35,11 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #555 #121212;
 }
 
 .nav-item {
@@ -46,6 +52,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
+    flex-shrink: 0;
     transition: all 0.3s ease;
 }
 
