@@ -34,6 +34,8 @@ const menuHTML = `
         <a href="page14.html" class="nav-item"><span class="menu-icon">&#9874;</span>списки и простые числа</a>
         
         <a href="page15.html" class="nav-item"><span class="menu-icon">&#9874;</span>светофор</a>
+        
+        <a href="page16.html" class="nav-item"><span class="menu-icon">&#9874;</span>заказ</a>
     </nav>
 </aside>
 `;

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Заказ</title>
+    <link rel="stylesheet" href="menu.css">
+    <script src="menu.js" defer></script>
+    <style>
+        table {
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 8px 14px;
+            background: #9370DB;
+        }
+        
+        input {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Заказ</h2>
+
+    <form onsubmit="addItem(); return false;">
+        Покупатель:<br>
+        <input type="text" id="buyer"><br>
+
+        Дата:<br>
+        <input type="date" id="date"><br>
+
+        Товар:<br>
+        <input type="text" id="product"><br>
+
+        Цена:<br>
+        <input type="number" id="price" min="0"><br>
+
+        Количество:<br>
+        <input type="number" id="amount" min="1"><br>
+
+        <button type="submit">Добавить в заказ</button>
+        <button type="button" onclick="finish()">Завершить ввод</button>
+    </form>
+
+    <table id="orderTable">
+        <tr>
+            <th>Покупатель</th>
+            <th>Дата</th>
+            <th>Товар</th>
+            <th>Цена</th>
+            <th>Количество</th>
+            <th>Стоимость</th>
+        </tr>
+    </table>
+
+    <h3 id="total"></h3>
+
+    <script>
+        let total = 0;
+
+        function addItem() {
+            const buyer = document.getElementById('buyer').value;
+            const date = document.getElementById('date').value;
+            const product = document.getElementById('product').value;
+            const price = Number(document.getElementById('price').value);
+            const amount = Number(document.getElementById('amount').value);
+
+            if (buyer == '' || date == '' || product == '' || price <= 0 || amount <= 0) {
+                alert('Заполните все поля (цена и количество больше нуля)');
+                return;
+            }
+
+            const cost = price * amount;
+            total = total + cost;
+
+            const table = document.getElementById('orderTable');
+            const row = table.insertRow();
+            row.insertCell().textContent = buyer;
+            row.insertCell().textContent = date;
+            row.insertCell().textContent = product;
+            row.insertCell().textContent = price;
+            row.insertCell().textContent = amount;
+            row.insertCell().textContent = cost;
+
+            document.getElementById('product').value = '';
+            document.getElementById('price').value = '';
+            document.getElementById('amount').value = '';
+        }
+
+        function finish() {
+            document.getElementById('total').textContent = 'Общая стоимость заказа: ' + total;
+        }
+    </script>
+
+</body>
+</html>
