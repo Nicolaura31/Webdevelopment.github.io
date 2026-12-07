@@ -34,9 +34,10 @@
         function check() {
             var score = 0;
             var answer = document.getElementById("q1").value.trim().toLowerCase();
-            if (answer == "информатика","Информатика") {
+            if (answer == "информатика") {
                 score++;
             }
+            
 
             var radio = document.querySelector('input[name="q2"]:checked');
             if (radio && radio.value == "8") {
