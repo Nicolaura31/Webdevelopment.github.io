@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тест: Информатика и информация</title>
+    <link rel="stylesheet" href="menu.css">
+    <script src="menu.js" defer></script>
+</head>
+<body>
+
+    <h2>Информатика и информация</h2>
+
+    <p>1. Как называется наука о хранении, обработке и передаче информации с помощью компьютеров?</p>
+    <input type="text" id="q1">
+
+    <p>2. Сколько бит в одном байте?</p>
+    <input type="radio" name="q2" value="4"> 4<br>
+    <input type="radio" name="q2" value="8"> 8<br>
+    <input type="radio" name="q2" value="10"> 10<br>
+    <input type="radio" name="q2" value="16"> 16
+
+    <p>3. Что относится к устройствам ввода информации?</p>
+    <input type="checkbox" id="k1"> Клавиатура<br>
+    <input type="checkbox" id="k2"> Принтер<br>
+    <input type="checkbox" id="k3"> Мышь<br>
+    <input type="checkbox" id="k4"> Монитор
+
+    <br><br>
+    <button onclick="check()">Завершить</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function check() {
+            var score = 0;
+            var answer = document.getElementById("q1").value.trim().toLowerCase();
+            if (answer == "информатика","Информатика") {
+                score++;
+            }
+
+            var radio = document.querySelector('input[name="q2"]:checked');
+            if (radio && radio.value == "8") {
+                score++;
+            }
+
+            if (k1.checked && k3.checked && !k2.checked && !k4.checked) {
+                score++;
+            }
+
+            var grade = 2;
+            if (score == 3) grade = 5;
+            if (score == 2) grade = 4;
+            if (score == 1) grade = 3;
+
+            document.getElementById("result").textContent =
+                "Правильных ответов: " + score + " из 3. Оценка: " + grade;
+        }
+    </script>
+
+</body>
+</html>

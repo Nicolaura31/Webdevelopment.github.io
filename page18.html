@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Слайд-шоу</title>
+    <link rel="stylesheet" href="menu.css">
+    <script src="menu.js" defer></script>
+</head>
+<body>
+
+    <h2>Слайд-шоу</h2>
+
+    <img id="slide" src="img/slide1.jpg" alt="Слайд" width="500">
+
+    <script>
+        var pictures = [
+            "img/Slide/slide1.jpg",
+            "img/Slide/slide2.jpg",
+            "img/Slide/slide3.jpg",
+            "img/Slide/slide4.jpg"
+        ];
+
+        var current = 0;
+
+        function nextSlide() {
+            current = current + 1;
+            if (current == pictures.length) {
+                current = 0;
+            }
+            document.getElementById("slide").src = pictures[current];
+        }
+
+        setInterval(nextSlide, 2000);
+    </script>
+
+</body>
+</html>

@@ -36,6 +36,10 @@ const menuHTML = `
         <a href="page15.html" class="nav-item"><span class="menu-icon">&#9874;</span>светофор(23.11.26)</a>
         
         <a href="page16.html" class="nav-item"><span class="menu-icon">&#9874;</span>заказ(30.11.26)</a>
+        
+        <a href="page17.html" class="nav-item"><span class="menu-icon">&#9874;</span>тест по информатике(07.12.26)</a>
+        
+        <a href="page18.html" class="nav-item"><span class="menu-icon">&#9874;</span>слайд-шоу(07.12.26)</a>
     </nav>
 </aside>
 `;
