@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Форма записи</title>
+    <link rel="stylesheet" href="menu.css">
+    <script src="menu.js" defer></script>
+    <style>
+        form {
+            width: 450px;
+            padding: 20px;
+        }
+
+        label {
+            margin-top: 12px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 2px solid #555;
+            border-radius: 4px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Валидация</h2>
+
+<button onclick="changeTheme()">Сменить тему</button>
+
+    <form name="myForm" onsubmit="check(); return false;">
+        <label>ФИО *</label>
+        <input type="text" name="fio" placeholder="Введите ФИО">
+
+        <label>Телефон * (от 12 до 16 символов)</label>
+        <input type="text" name="phone" placeholder="+7 900 123 45 67">
+
+        <label>Email *</label>
+        <input type="text" name="email" placeholder="Введите email">
+
+        <label>Город *</label>
+        <select name="city">
+            <option value="">Выберите город</option>
+            <option value="Москва">Москва</option>
+            <option value="Санкт-Петербург">Санкт-Петербург</option>
+            <option value="Киров">Киров</option>
+            <option value="Слободской">Слободской</option>
+            <option value="Казань">Казань</option>
+        </select>
+
+        <button type="submit">Записаться</button>
+    </form>
+
+    <script>
+    var dark = false;
+        function check() {
+            
+            var f = document.myForm;
+            var errors = "";
+
+            if (f.fio.value == "") {
+                errors += "Введите ФИО.\n";
+            }
+
+            var phone = f.phone.value;
+            if (phone.length < 12 || phone.length > 16) {
+                errors += "Телефон должен содержать от 12 до 16 символов.\n";
+            }
+
+            var email = f.email.value;
+            if (email == "" || email.indexOf("@") == -1 || email.indexOf(".", email.indexOf("@")) == -1) {
+                errors += "Введите корректный email (например, name@mail.ru).\n";
+            }
+
+            if (f.city.value == "") {
+                errors += "Выберите город из списка.\n";
+            }
+
+            if (errors != "") {
+                alert(errors);
+            } else {
+                alert("Данные введены верно!");
+            }
+        }
+        function changeTheme() {
+    if (dark == false) {
+        document.body.style.background = "#1e1e1e";
+        document.body.style.color = "white";
+        dark = true;
+    } else {
+        document.body.style.background = "white";
+        document.body.style.color = "black";
+        dark = false;
+    }
+}
+    </script>
+
+</body>
+</html>

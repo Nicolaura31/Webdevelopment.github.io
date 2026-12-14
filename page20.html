@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Изображения 4*3</title>
+    <link rel="stylesheet" href="menu.css">
+    <script src="menu.js" defer></script>
+</head>
+<body>
+
+    <h2>Щёлкните на картинку, чтобы её сменить</h2>
+
+    <script>
+        var pic1 = "img/grid/photo1.jpg";
+        var pic2 = "img/grid/photo2.jpg";
+
+        var second = [];
+
+        function change(img, n) {
+            if (second[n] == true) {
+                img.src = pic1;
+                second[n] = false;
+            } else {
+                img.src = pic2;
+                second[n] = true;
+            }
+        }
+
+        document.write("<table cellspacing='5'>");
+        for (var row = 0; row < 3; row++) {
+            document.write("<tr>");
+            for (var col = 0; col < 4; col++) {
+                var n = row * 4 + col + 1;
+                document.write("<td><img src='" + pic1 + "' width='150' height='150' onclick='change(this, " + n + ")'></td>");
+            }
+            document.write("</tr>");
+        }
+        document.write("</table>");
+    </script>
+
+</body>
+</html>
